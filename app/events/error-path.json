@@ -1,0 +1,8 @@
+{
+  "tenant_id": "tenant-b",
+  "source_system": "crm",
+  "document_type": "unsupported-type",
+  "submitted_by": "ops@app.example",
+  "object_key": "incoming/tenant-b/event-001.json",
+  "idempotency_key": "bad-001"
+}

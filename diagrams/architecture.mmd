@@ -1,0 +1,26 @@
+flowchart LR
+    client["Internal or External Client"] --> waf["AWS WAF"]
+    waf --> apigw["Amazon API Gateway"]
+    apigw --> intake["Lambda Intake"]
+    intake --> ddb["DynamoDB Metadata Table"]
+    intake --> sqs["SQS FIFO Inbound Queue"]
+    sqs --> processor["Lambda Processor"]
+    sqs --> dlq["SQS DLQ"]
+    processor --> s3in["S3 Incoming Bucket"]
+    processor --> s3out["S3 Results Bucket"]
+    processor --> ddb
+    processor --> sns["SNS Notifications"]
+    sns --> subscribers["Email / ChatOps / Downstream Consumers"]
+    apigw --> status["Lambda Status"]
+    status --> ddb
+    intake --> ssm["SSM Parameter Store"]
+    processor --> cw["CloudWatch Logs, Metrics, Alarms"]
+    status --> cw
+    apigw --> cw
+    kms["AWS KMS"] --> s3in
+    kms --> s3out
+    kms --> ddb
+    kms --> sqs
+    kms --> sns
+    kms --> ssm
+

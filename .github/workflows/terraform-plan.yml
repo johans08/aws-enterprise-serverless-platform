@@ -1,0 +1,28 @@
+name: terraform-plan
+
+on:
+  pull_request:
+    paths:
+      - "terraform/**"
+      - "app/**"
+      - ".github/workflows/terraform-plan.yml"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        environment: [dev, stage, prod]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.6
+
+      - name: Terraform init
+        run: terraform -chdir=terraform/environments/${{ matrix.environment }} init -backend=false
+
+      - name: Terraform plan
+        run: terraform -chdir=terraform/environments/${{ matrix.environment }} plan -refresh=false -lock=false -input=false -var-file=${{ matrix.environment }}.tfvars
+

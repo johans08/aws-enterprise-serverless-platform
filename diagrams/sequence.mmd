@@ -1,0 +1,30 @@
+sequenceDiagram
+    participant Client
+    participant API as API Gateway
+    participant Intake as Lambda Intake
+    participant Status as Lambda Status
+    participant DDB as DynamoDB
+    participant Queue as SQS FIFO
+    participant Processor as Lambda Processor
+    participant S3 as S3 Results
+    participant SNS as SNS
+
+    Client->>API: POST /ingest
+    API->>Intake: Proxy request
+    Intake->>DDB: PutItem status=RECEIVED
+    Intake->>Queue: SendMessage(execution_id)
+    Intake-->>Client: 202 Accepted + execution_id
+    Queue->>Processor: Deliver batch
+    Processor->>DDB: Update status=PROCESSING
+    alt Valid payload
+        Processor->>S3: PutObject(result JSON)
+        Processor->>DDB: Update status=COMPLETED
+        Processor->>SNS: Publish completed event
+    else Invalid payload
+        Processor->>DDB: Update status=FAILED
+        Processor->>SNS: Publish failure event
+    end
+    Client->>API: GET /executions/{execution_id}
+    API->>Status: Proxy request
+    Status->>DDB: GetItem(execution_id)
+    Status-->>Client: Current execution state

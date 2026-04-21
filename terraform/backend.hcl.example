@@ -1,0 +1,6 @@
+bucket         = "company-terraform-state"
+key            = "aws-enterprise-serverless-platform/dev/terraform.tfstate"
+region         = "us-east-1"
+dynamodb_table = "company-terraform-locks"
+encrypt        = true
+

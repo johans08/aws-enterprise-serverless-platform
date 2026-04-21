@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+  <style>
+    .title { font: 700 28px Arial, sans-serif; fill: #12344d; }
+    .label { font: 600 16px Arial, sans-serif; fill: #12344d; }
+    .small { font: 500 13px Arial, sans-serif; fill: #26465f; }
+    .box { fill: #eef6fb; stroke: #2b6f97; stroke-width: 2; rx: 12; ry: 12; }
+    .security { fill: #fef3e2; stroke: #c97b00; stroke-width: 2; rx: 12; ry: 12; }
+    .data { fill: #edf8ec; stroke: #2b8a3e; stroke-width: 2; rx: 12; ry: 12; }
+    .obs { fill: #f4eefc; stroke: #7b4cbf; stroke-width: 2; rx: 12; ry: 12; }
+    .line { stroke: #335c67; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#335c67" />
+    </marker>
+  </defs>
+  <text x="40" y="50" class="title">aws-enterprise-serverless-platform</text>
+  <text x="40" y="80" class="small">Enterprise-grade serverless ingestion, processing and traceability platform on AWS</text>
+
+  <rect x="60" y="140" width="180" height="90" class="security" />
+  <text x="110" y="180" class="label">Client</text>
+  <text x="88" y="205" class="small">Internal / external</text>
+
+  <rect x="300" y="120" width="180" height="70" class="security" />
+  <text x="360" y="160" class="label">AWS WAF</text>
+
+  <rect x="300" y="220" width="180" height="90" class="box" />
+  <text x="325" y="260" class="label">API Gateway</text>
+  <text x="328" y="285" class="small">HTTP API + access logs</text>
+
+  <rect x="560" y="120" width="220" height="90" class="box" />
+  <text x="620" y="160" class="label">Lambda Intake</text>
+  <text x="590" y="185" class="small">Idempotency, enqueue, metadata</text>
+
+  <rect x="560" y="260" width="220" height="90" class="box" />
+  <text x="618" y="300" class="label">Lambda Status</text>
+  <text x="596" y="325" class="small">Execution lookup endpoint</text>
+
+  <rect x="860" y="100" width="220" height="100" class="data" />
+  <text x="905" y="145" class="label">DynamoDB</text>
+  <text x="905" y="170" class="small">Metadata and status</text>
+
+  <rect x="860" y="240" width="220" height="100" class="data" />
+  <text x="922" y="285" class="label">SQS FIFO</text>
+  <text x="900" y="310" class="small">Inbound queue + DLQ</text>
+
+  <rect x="1140" y="240" width="200" height="100" class="box" />
+  <text x="1185" y="285" class="label">Lambda Processor</text>
+  <text x="1170" y="310" class="small">Validation and routing</text>
+
+  <rect x="860" y="420" width="220" height="90" class="data" />
+  <text x="930" y="460" class="label">S3 Buckets</text>
+  <text x="900" y="485" class="small">Incoming and results</text>
+
+  <rect x="1140" y="420" width="200" height="90" class="data" />
+  <text x="1198" y="460" class="label">SNS</text>
+  <text x="1160" y="485" class="small">Status notifications</text>
+
+  <rect x="560" y="520" width="220" height="90" class="obs" />
+  <text x="605" y="560" class="label">CloudWatch</text>
+  <text x="578" y="585" class="small">Logs, metrics, alarms</text>
+
+  <rect x="860" y="560" width="220" height="90" class="security" />
+  <text x="940" y="600" class="label">AWS KMS</text>
+  <text x="903" y="625" class="small">Encryption at rest</text>
+
+  <rect x="1140" y="560" width="200" height="90" class="security" />
+  <text x="1170" y="600" class="label">SSM Parameter Store</text>
+  <text x="1185" y="625" class="small">Operational config</text>
+
+  <path d="M240 185 L300 155" class="line" />
+  <path d="M390 190 L390 220" class="line" />
+  <path d="M480 265 L560 165" class="line" />
+  <path d="M480 265 L560 305" class="line" />
+  <path d="M780 165 L860 150" class="line" />
+  <path d="M780 165 L860 290" class="line" />
+  <path d="M780 305 L860 150" class="line" />
+  <path d="M1080 290 L1140 290" class="line" />
+  <path d="M1240 340 L1240 420" class="line" />
+  <path d="M1140 290 L1080 460" class="line" />
+  <path d="M1240 340 L1240 560" class="line" />
+  <path d="M1140 290 L780 560" class="line" />
+  <path d="M970 510 L970 560" class="line" />
+  <path d="M780 165 L1140 600" class="line" />
+</svg>
+

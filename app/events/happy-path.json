@@ -1,0 +1,9 @@
+{
+  "tenant_id": "tenant-a",
+  "source_system": "erp",
+  "document_type": "invoice",
+  "submitted_by": "finance@app.example",
+  "object_key": "incoming/tenant-a/invoice-001.pdf",
+  "idempotency_key": "inv-001"
+}
+
